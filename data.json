@@ -1,0 +1,57 @@
+{
+  "users": [],
+  "workers": [
+    {
+        "id": 1,
+        "name": "Rajesh Kumar",
+        "service": "plumber",
+        "rating": 4.8,
+        "reviews": 127,
+        "experience": "8 years",
+        "hourlyRate": 500,
+        "phone": "+91 98765 43210",
+        "email": "rajesh.k@email.com",
+        "bio": "Expert in all plumbing repairs and installations",
+        "distance": "0.5"
+    },
+    {
+        "id": 2,
+        "name": "Priya Sharma",
+        "service": "cleaner",
+        "rating": 4.9,
+        "reviews": 203,
+        "experience": "5 years",
+        "hourlyRate": 300,
+        "phone": "+91 98765 43211",
+        "email": "priya.s@email.com",
+        "bio": "Professional cleaning service with eco-friendly products",
+        "distance": "1.2"
+    },
+    {
+        "id": 3,
+        "name": "Amit Patel",
+        "service": "electrician",
+        "rating": 4.7,
+        "reviews": 156,
+        "experience": "10 years",
+        "hourlyRate": 600,
+        "phone": "+91 98765 43212",
+        "email": "amit.p@email.com",
+        "bio": "Licensed electrician specializing in home wiring",
+        "distance": "0.8"
+    },
+    {
+        "id": 4,
+        "name": "Sunita Devi",
+        "service": "cook",
+        "rating": 5.0,
+        "reviews": 89,
+        "experience": "12 years",
+        "hourlyRate": 400,
+        "phone": "+91 98765 43213",
+        "email": "sunita.d@email.com",
+        "bio": "Traditional and modern Indian cuisine specialist",
+        "distance": "1.5"
+    }
+  ]
+}

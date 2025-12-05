@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaySewa - Find Service Workers Near You</title>
+    <link rel="icon" href="apple-touch-icon.png" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f9fafb;
+            color: #1f2937;
+            background-image: linear-gradient(rgba(123, 164, 206, 0.9), rgba(249, 251, 249, 0.9)), url('5605216.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-logout {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .btn-logout:hover {
+            background-color: #dc2626;
+        }
+
+        .btn-login {
+            background-color: white;
+            color: #2563eb;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-login:hover {
+            background-color: #f3f4f6;
+            transform: translateY(-1px);
+        }
+
+        .btn-register {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-register:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            background: #f3f4f6;
+            padding: 0.25rem;
+            border-radius: 0.5rem;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 0.25rem;
+            font-weight: 600;
+            color: #6b7280;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            background: white;
+            color: #2563eb;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-title p {
+            color: #6b7280;
+        }
+
+        /* Service Grid */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card.active {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            border-color: #1d4ed8;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-name {
+            font-weight: 600;
+        }
+
+        /* Workers List */
+        .workers-section {
+            margin-top: 2rem;
+        }
+
+        .workers-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .worker-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .worker-card:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .worker-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .worker-info {
+            flex: 1;
+        }
+
+        .worker-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .worker-avatar {
+            width: 4rem;
+            height: 4rem;
+            background: #dbeafe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+        }
+
+        .worker-details h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .worker-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .worker-rating {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .star {
+            color: #fbbf24;
+        }
+
+        .worker-bio {
+            color: #374151;
+            margin-bottom: 1rem;
+        }
+
+        .worker-contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .worker-pricing {
+            text-align: right;
+            min-width: 150px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-book {
+            background: #2563eb;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-book:hover {
+            background: #1d4ed8;
+        }
+
+        /* Chat Button */
+        .chat-button {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 4rem;
+            height: 4rem;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            color: white;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                box-shadow: 0 4px 20px rgba(37, 99, 235, 0.6);
+            }
+        }
+
+        /* Chat Window */
+        .chat-window {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 400px;
+            height: 600px;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1001;
+            overflow: hidden;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .bot-avatar {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+        }
+
+        .chat-header-text h3 {
+            font-size: 1rem;
+            margin-bottom: 0.125rem;
+        }
+
+        .chat-header-text p {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .chat-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            background: #f9fafb;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+        }
+
+        .message.user .message-content {
+            background: #2563eb;
+            color: white;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            color: #1f2937;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-text {
+            font-size: 0.875rem;
+            white-space: pre-line;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            opacity: 0.7;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .quick-action-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quick-action-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 0.25rem;
+            padding: 0.75rem 1rem;
+        }
+
+        .typing-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            background: #9ca3af;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .chat-suggestions {
+            padding: 0.5rem 1rem;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+        }
+
+        .suggestion-btn {
+            background: #eff6ff;
+            color: #2563eb;
+            border: none;
+            padding: 0.5rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .suggestion-btn:hover {
+            background: #dbeafe;
+        }
+
+        .chat-input-container {
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 1.5rem;
+            outline: none;
+            font-size: 0.875rem;
+        }
+
+        .chat-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .chat-send {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .chat-send:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-delete-account {
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.4rem 0.8rem;
+        }
+
+        .btn-delete-account:hover {
+            background-color: #dc2626;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-worker-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #374151;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            background: white;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background: #f9fafb;
+        }
+
+        .btn-confirm {
+            flex: 1;
+            padding: 0.75rem;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-confirm:hover {
+            background: #1d4ed8;
+        }
+
+        /* Tour Modal */
+        .tour-modal {
+            position: relative;
+            background: white;
+            border-radius: 1.5rem;
+            padding: 3rem 2rem 2rem;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .tour-icon {
+            position: absolute;
+            top: -3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4rem;
+            height: 4rem;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .tour-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tour-content {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+        }
+
+        .tour-progress {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tour-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            background: #d1d5db;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .tour-dot.active {
+            background: #2563eb;
+            width: 1.5rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .chat-window {
+                width: 100%;
+                height: 100%;
+                bottom: 0;
+                right: 0;
+                border-radius: 0;
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .worker-content {
+                flex-direction: column;
+            }
+
+            .worker-pricing {
+                text-align: left;
+                width: 100%;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: #e5e7eb;
+            margin-top: 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .footer-title {
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #ffffff;
+        }
+
+        .footer-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #9ca3af;
+            text-decoration: none;
+            padding: 0.25rem 0;
+            transition: color 0.2s ease;
+        }
+
+        .footer-link:hover { color: #ffffff; }
+
+        .footer-social {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #1f2937;
+            color: #e5e7eb;
+            border: 1px solid #374151;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .social-btn:hover { transform: translateY(-2px); background: #374151; }
+
+        .footer-bottom {
+            border-top: 1px solid #1f2937;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.875rem;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="apple-touch-icon.png" alt="PaySewa Logo" style="height: 40px; vertical-align: middle; margin-right: 10px;">
+                    PaySewa
+                </div>
+                
+                <!-- Login Buttons -->
+                <div class="header-actions" id="loginButtons">
+                    <button class="btn btn-login" onclick="openLoginModal()">
+                        <span>Login</span>
+                    </button>
+                    <button class="btn btn-register" onclick="openRegisterModal()">
+                        <span>Register</span>
+                    </button>
+                </div>
+
+                <!-- User Actions (Hidden by default) -->
+                <div class="header-actions" id="userActions" style="display: none;">
+                    <span id="userName" style="font-size: 0.875rem;">Welcome, User</span>
+                    <button class="btn btn-delete-account" onclick="handleDeleteAccount()">
+                        <span>Delete Account</span>
+                    </button>
+                    <button class="btn btn-logout" onclick="handleLogout()">
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="page-title">
+                <h2>Find Nearby Service Workers</h2>
+                <p>Select a service to see available workers near you</p>
+            </div>
+
+            <!-- Service Grid -->
+            <div class="service-grid" id="serviceGrid">
+                <!-- Services will be dynamically added here -->
+            </div>
+
+            <!-- Workers Section -->
+            <div class="workers-section hidden" id="workersSection">
+                <h3 id="workersSectionTitle">Available Workers Near You</h3>
+                <div id="workersList">
+                    <!-- Workers will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h4 class="footer-title">PaySewa</h4>
+                <p style="color:#9ca3af; line-height:1.6;">
+                    Find trusted local service professionals fast. Book plumbers,
+                    electricians, cleaners, cooks, and more—all in one place.
+                </p>
+            </div>
+            <div>
+                <h4 class="footer-title">Links</h4>
+                <a href="#" class="footer-link" onclick="scrollToTop()"><b> Home</b></a>
+                <br>
+                <a href="#about" class="footer-link" onclick="showAbout()"> <b>About</b></a>
+            </div>
+            <div>
+                <h4 class="footer-title">Follow Us</h4>
+                <div class="footer-social">
+                    <a class="social-btn" href="https://facebook.com" target="_blank" aria-label="Facebook" title="Facebook">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.5V12h2.5V9.8c0-2.5 1.5-3.8 3.6-3.8 1 0 2 .1 2 .1v2.3h-1.1c-1.1 0-1.4.7-1.4 1.4V12h2.4l-.4 2.9h-2v7A10 10 0 0 0 22 12z"/>
+                        </svg>
+                    </a>
+                    <a class="social-btn" href="https://twitter.com" target="_blank" aria-label="Twitter" title="Twitter">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.28 4.28 0 0 0 1.88-2.37 8.57 8.57 0 0 1-2.71 1.04 4.27 4.27 0 0 0-7.3 3.89A12.12 12.12 0 0 1 3.15 4.9a4.27 4.27 0 0 0 1.32 5.7 4.22 4.22 0 0 1-1.93-.53v.05a4.27 4.27 0 0 0 3.42 4.18c-.47.13-.97.2-1.48.2-.36 0-.72-.03-1.06-.1a4.27 4.27 0 0 0 3.98 2.96 8.57 8.57 0 0 1-5.31 1.83c-.34 0-.67-.02-1-.06A12.1 12.1 0 0 0 8.29 21c7.86 0 12.16-6.51 12.16-12.15l-.01-.55A8.68 8.68 0 0 0 22.46 6z"/>
+                        </svg>
+                    </a>
+                    <a class="social-btn" href="https://instagram.com" target="_blank" aria-label="Instagram" title="Instagram">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm5.25-2.75a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">Contact</h4>
+                <a class="footer-link" href="tel:+919876543210">📞 +91 98765 43210</a>
+                <a class="footer-link" href="mailto:support@paysewa.example">✉️ support@paysewa.example</a>
+            </div>
+        </div>
+        <div class="footer-bottom">© <span id="footerYear"></span> PaySewa. All rights reserved.</div>
+    </footer>
+
+    <!-- Chat Button -->
+    <button class="chat-button" id="chatButton" onclick="toggleChat()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </button>
+
+    <!-- Chat Window -->
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <div class="bot-avatar">🤖</div>
+                <div class="chat-header-text">
+                    <h3>Virtual Assistant</h3>
+                    <p>Online • Here to help!</p>
+                </div>
+            </div>
+            <button class="chat-close" onclick="toggleChat()">✕</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <!-- Messages will be added here -->
+        </div>
+
+        <div class="chat-suggestions">
+            <button class="suggestion-btn" onclick="sendQuickMessage('What services do you offer?')">Services</button>
+            <button class="suggestion-btn" onclick="sendQuickMessage('How do I book?')">Booking</button>
+            <button class="suggestion-btn" onclick="sendQuickMessage('Show me a tour')">Tour</button>
+        </div>
+
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Type your message..." onkeypress="handleChatKeyPress(event)">
+            <button class="chat-send" onclick="sendMessage()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Book Appointment</h3>
+                <div class="modal-worker-info" id="modalWorkerInfo">
+                    <!-- Worker info will be added here -->
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Preferred Date & Time</label>
+                <input type="datetime-local" class="form-input" id="bookingDateTime">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Additional Notes</label>
+                <textarea class="form-input" id="bookingNotes" placeholder="Describe your issue or requirements..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeBookingModal()">Cancel</button>
+                <button class="btn-confirm" onclick="confirmBooking()">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tour Modal -->
+    <div class="modal" id="tourModal">
+        <div class="tour-modal">
+            <div class="tour-icon">❓</div>
+            <h2 class="tour-title" id="tourTitle"></h2>
+            <p class="tour-content" id="tourContent"></p>
+            <div class="tour-progress" id="tourProgress"></div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="skipTour()">Skip Tour</button>
+                <button class="btn-confirm" onclick="nextTourStep()">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login</h3>
+            </div>
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchAuthTab('login', 'user')">User</div>
+                <div class="auth-tab" onclick="switchAuthTab('login', 'worker')">Worker</div>
+            </div>
+            <form id="loginForm" onsubmit="handleLoginForm(event)">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="loginPassword" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeAuthModals()">Cancel</button>
+                    <button type="submit" class="btn-confirm">Login</button>
+                </div>
+            </form>
+            <div style="text-align: center; margin-top: 1rem; font-size: 0.875rem;">
+                <a href="#" onclick="openForgotPasswordModal()" style="color: #6b7280; text-decoration: none; display: block; margin-bottom: 0.5rem;">Forgot Password?</a>
+                Don't have an account? <a href="#" onclick="switchToRegister()" style="color: #2563eb;">Register</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Reset Password</h3>
+            </div>
+            <form id="forgotPasswordForm" onsubmit="handleForgotPasswordForm(event)">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="resetEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">New Password</label>
+                    <input type="password" class="form-input" id="resetPassword" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeAuthModals()">Cancel</button>
+                    <button type="submit" class="btn-confirm">Reset Password</button>
+                </div>
+            </form>
+            <div style="text-align: center; margin-top: 1rem; font-size: 0.875rem;">
+                Remember your password? <a href="#" onclick="switchToLogin()" style="color: #2563eb;">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Account</h3>
+            </div>
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchAuthTab('register', 'user')">User</div>
+                <div class="auth-tab" onclick="switchAuthTab('register', 'worker')">Worker</div>
+            </div>
+            <form id="registerForm" onsubmit="handleRegisterForm(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="regName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="regPassword" required>
+                </div>
+                
+                <!-- Worker Specific Fields -->
+                <div id="workerFields" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">Service Type</label>
+                        <select class="form-input" id="regService">
+                            <option value="plumber">Plumber</option>
+                            <option value="electrician">Electrician</option>
+                            <option value="cleaner">House Cleaner</option>
+                            <option value="carpenter">Carpenter</option>
+                            <option value="painter">Painter</option>
+                            <option value="gardener">Gardener</option>
+                            <option value="cook">Cook</option>
+                            <option value="babysitter">Babysitter</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Hourly Rate (₹)</label>
+                        <input type="number" class="form-input" id="regRate">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-input" id="regPhone">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeAuthModals()">Cancel</button>
+                    <button type="submit" class="btn-confirm">Register</button>
+                </div>
+            </form>
+            <div style="text-align: center; margin-top: 1rem; font-size: 0.875rem;">
+                Already have an account? <a href="#" onclick="switchToLogin()" style="color: #2563eb;">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        let serviceTypes = [];
+        let sampleWorkers = [];
+
+        const tourSteps = [
+            {
+                title: "Welcome to PaySewa! 👋",
+                content: "I'm your virtual assistant. Let me show you around!"
+            },
+            {
+                title: "Select a Service",
+                content: "Choose from 8 different services by clicking on any service card below."
+            },
+            {
+                title: "Find Workers",
+                content: "Once you select a service, we'll show you nearby workers sorted by distance."
+            },
+            {
+                title: "Book Instantly",
+                content: "View worker profiles, ratings, and book appointments with just a few clicks!"
+            },
+            {
+                title: "Need Help?",
+                content: "I'm always here! Click the chat icon anytime for assistance."
+            }
+        ];
+
+        // State
+        let selectedService = null;
+        let selectedWorker = null;
+        let currentTourStep = 0;
+        let messages = [];
+        let currentAuthType = 'user'; // 'user' or 'worker'
+
+        // Initialize
+        async function init() {
+            console.log('Initializing...');
+            try {
+                const response = await fetch('/api/services');
+                serviceTypes = await response.json();
+                renderServices();
+            } catch (error) {
+                console.error('Error fetching services:', error);
+            }
+            
+            checkLoginState();
+            
+            const hasVisited = localStorage.getItem('hasVisited');
+            if (!hasVisited) {
+                setTimeout(() => {
+                    addBotMessage("Hi! 👋 I'm your virtual assistant. Would you like a quick tour of PaySewa?", true);
+                    showTourModal();
+                }, 1000);
+                localStorage.setItem('hasVisited', 'true');
+            } else {
+                addBotMessage("Welcome back! How can I help you today?");
+            }
+        }
+
+        function checkLoginState() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            console.log('Checking login state. Current user:', currentUser);
+            
+            const loginButtons = document.getElementById('loginButtons');
+            const userActions = document.getElementById('userActions');
+            const userName = document.getElementById('userName');
+
+            if (currentUser) {
+                console.log('User is logged in. Showing user actions.');
+                loginButtons.style.display = 'none';
+                userActions.style.display = 'flex';
+                userName.textContent = `Welcome, ${currentUser.name}`;
+                
+                // If worker, add to sample workers if not already there (for demo purposes)
+                if (currentUser.type === 'worker') {
+                    // In a real app, this would be handled by backend
+                    const exists = sampleWorkers.find(w => w.email === currentUser.email);
+                    if (!exists) {
+                        sampleWorkers.push({
+                            id: Date.now(),
+                            name: currentUser.name,
+                            service: currentUser.service,
+                            rating: 5.0,
+                            reviews: 0,
+                            experience: 'New',
+                            hourlyRate: currentUser.rate,
+                            phone: currentUser.phone,
+                            email: currentUser.email,
+                            bio: 'New joiner',
+                            distance: '0.1'
+                        });
+                    }
+                }
+            } else {
+                console.log('User is not logged in. Showing login buttons.');
+                loginButtons.style.display = 'flex';
+                userActions.style.display = 'none';
+            }
+        }
+
+        // Auth Functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+            switchAuthTab('login', 'user');
+        }
+
+        function openRegisterModal() {
+            document.getElementById('registerModal').classList.add('active');
+            switchAuthTab('register', 'user');
+        }
+
+        function openForgotPasswordModal() {
+            closeAuthModals();
+            document.getElementById('forgotPasswordModal').classList.add('active');
+        }
+
+        function closeAuthModals() {
+            document.getElementById('loginModal').classList.remove('active');
+            document.getElementById('registerModal').classList.remove('active');
+            document.getElementById('forgotPasswordModal').classList.remove('active');
+            document.getElementById('loginForm').reset();
+            document.getElementById('registerForm').reset();
+            document.getElementById('forgotPasswordForm').reset();
+        }
+
+        function switchToRegister() {
+            closeAuthModals();
+            openRegisterModal();
+        }
+
+        function switchToLogin() {
+            closeAuthModals();
+            openLoginModal();
+        }
+
+        function switchAuthTab(modalType, type) {
+            currentAuthType = type;
+            const modalId = modalType === 'login' ? 'loginModal' : 'registerModal';
+            const tabs = document.querySelectorAll(`#${modalId} .auth-tab`);
+            
+            tabs.forEach(tab => {
+                if (tab.textContent.toLowerCase() === type) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            if (modalType === 'register') {
+                const workerFields = document.getElementById('workerFields');
+                const regService = document.getElementById('regService');
+                const regRate = document.getElementById('regRate');
+                const regPhone = document.getElementById('regPhone');
+
+                if (type === 'worker') {
+                    workerFields.style.display = 'block';
+                    regService.required = true;
+                    regRate.required = true;
+                    regPhone.required = true;
+                } else {
+                    workerFields.style.display = 'none';
+                    regService.required = false;
+                    regRate.required = false;
+                    regPhone.required = false;
+                }
+            }
+        }
+
+        async function handleRegisterForm(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            
+            const userData = {
+                name,
+                email,
+                password,
+                type: currentAuthType
+            };
+
+            if (currentAuthType === 'worker') {
+                userData.service = document.getElementById('regService').value;
+                userData.rate = document.getElementById('regRate').value;
+                userData.phone = document.getElementById('regPhone').value;
+            }
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Auto login
+                    localStorage.setItem('currentUser', JSON.stringify(data.user));
+                    localStorage.removeItem('userType'); // Clear old legacy auth
+                    
+                    checkLoginState();
+                    closeAuthModals();
+                    addBotMessage(`Welcome to PaySewa, ${name}! Registration successful.`);
+                } else {
+                    alert(data.message || 'Registration failed');
+                }
+            } catch (error) {
+                console.error('Error registering:', error);
+                alert('An error occurred during registration');
+            }
+        }
+
+        async function handleLoginForm(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('currentUser', JSON.stringify(data.user));
+                    localStorage.removeItem('userType'); // Clear old legacy auth
+                    checkLoginState();
+                    closeAuthModals();
+                    addBotMessage(`Welcome back, ${data.user.name}!`);
+                } else {
+                    alert(data.message || 'Invalid email or password!');
+                }
+            } catch (error) {
+                console.error('Error logging in:', error);
+                alert('An error occurred during login');
+            }
+        }
+
+        async function handleForgotPasswordForm(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('resetEmail').value;
+            const newPassword = document.getElementById('resetPassword').value;
+            
+            try {
+                const response = await fetch('/api/reset-password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, newPassword })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Password reset successfully! Please login with your new password.');
+                    switchToLogin();
+                } else {
+                    alert(data.message || 'Failed to reset password');
+                }
+            } catch (error) {
+                console.error('Error resetting password:', error);
+                alert('An error occurred while resetting password');
+            }
+        }
+
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('userType');
+                checkLoginState();
+                addBotMessage('Logged out successfully!');
+            }
+        }
+        function renderServices() {
+            const grid = document.getElementById('serviceGrid');
+            grid.innerHTML = serviceTypes.map(service => `
+                <div class="service-card" onclick="selectService('${service.id}')">
+                    <div class="service-icon">${service.icon}</div>
+                    <div class="service-name">${service.name}</div>
+                </div>
+            `).join('');
+        }
+
+        // Select Service
+        async function selectService(serviceId) {
+            selectedService = serviceId;
+            
+            // Update UI
+            document.querySelectorAll('.service-card').forEach((card, index) => {
+                if (serviceTypes[index].id === serviceId) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+
+            // Filter and display workers
+            try {
+                const response = await fetch(`/api/workers?service=${serviceId}`);
+                const workers = await response.json();
+                sampleWorkers = workers; // Update local cache if needed
+                renderWorkers(workers, serviceId);
+                
+                // Add bot message
+                const serviceName = serviceTypes.find(s => s.id === serviceId).name;
+                addBotMessage(`Great choice! I found ${workers.length} ${serviceName}(s) near you. They're sorted by distance!`);
+            } catch (error) {
+                console.error('Error fetching workers:', error);
+                addBotMessage("Sorry, I couldn't fetch the workers at the moment.");
+            }
+        }
+
+        // Render Workers
+        function renderWorkers(workers, serviceId) {
+            const section = document.getElementById('workersSection');
+            const title = document.getElementById('workersSectionTitle');
+            const list = document.getElementById('workersList');
+            
+            const serviceName = serviceTypes.find(s => s.id === serviceId).name;
+            title.textContent = `Available ${serviceName}s Near You`;
+            
+            list.innerHTML = workers.map(worker => `
+                <div class="worker-card">
+                    <div class="worker-content">
+                        <div class="worker-info">
+                            <div class="worker-header">
+                                <div class="worker-avatar">👤</div>
+                                <div class="worker-details">
+                                    <h4>${worker.name}</h4>
+                                    <div class="worker-location">
+                                        📍 ${worker.distance} km away
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="worker-rating">
+                                <div class="rating">
+                                    <span class="star">⭐</span>
+                                    <strong>${worker.rating}</strong>
+                                    <span style="color: #6b7280;">(${worker.reviews} reviews)</span>
+                                </div>
+                                <span style="color: #6b7280;">• ${worker.experience} experience</span>
+                            </div>
+                            <p class="worker-bio">${worker.bio}</p>
+                            <div class="worker-contact">
+                                <div class="contact-item">📞 ${worker.phone}</div>
+                                <div class="contact-item">✉️ ${worker.email}</div>
+                            </div>
+                        </div>
+                        <div class="worker-pricing">
+                            <div class="price">₹${worker.hourlyRate}/hr</div>
+                            <button class="btn-book" onclick="openBookingModal(${worker.id})">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            section.classList.remove('hidden');
+        }
+
+        // Chat Functions
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            const chatButton = document.getElementById('chatButton');
+            
+            if (chatWindow.classList.contains('active')) {
+                chatWindow.classList.remove('active');
+                chatButton.style.display = 'flex';
+            } else {
+                chatWindow.classList.add('active');
+                chatButton.style.display = 'none';
+                scrollChatToBottom();
+            }
+        }
+
+        function addBotMessage(text, hasActions = false) {
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            messages.push({ text, sender: 'bot', time, hasActions });
+            renderMessages();
+        }
+
+        function addUserMessage(text) {
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            messages.push({ text, sender: 'user', time });
+            renderMessages();
+        }
+
+        function renderMessages() {
+            const container = document.getElementById('chatMessages');
+            container.innerHTML = messages.map(msg => `
+                <div class="message ${msg.sender}">
+                    <div class="message-content">
+                        <div class="message-text">${msg.text}</div>
+                        <div class="message-time">${msg.time}</div>
+                        ${msg.hasActions ? `
+                            <div class="quick-actions">
+                                <button class="quick-action-btn" onclick="startTour()">✨ Start Tour</button>
+                                <button class="quick-action-btn" onclick="sendQuickMessage('What services do you offer?')" style="background: #f3f4f6; color: #1f2937;">View Services</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+            scrollChatToBottom();
+        }
+
+        function scrollChatToBottom() {
+            const container = document.getElementById('chatMessages');
+            setTimeout(() => {
+                container.scrollTop = container.scrollHeight;
+            }, 100);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            
+            if (!text) return;
+            
+            addUserMessage(text);
+            input.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            setTimeout(() => {
+                hideTypingIndicator();
+                const response = getAIResponse(text.toLowerCase());
+                addBotMessage(response);
+                
+                // Check for tour request
+                if (text.toLowerCase().includes('tour') || text.toLowerCase().includes('guide')) {
+                    setTimeout(() => {
+                        startTour();
+                    }, 1000);
+                }
+            }, 1500);
+        }
+
+        function sendQuickMessage(text) {
+            document.getElementById('chatInput').value = text;
+            sendMessage();
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function showTypingIndicator() {
+            const container = document.getElementById('chatMessages');
+            const indicator = document.createElement('div');
+            indicator.className = 'message bot';
+            indicator.id = 'typingIndicator';
+            indicator.innerHTML = `
+                <div class="message-content">
+                    <div class="typing-indicator">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(indicator);
+            scrollChatToBottom();
+        }
+
+        function hideTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.remove();
+        }
+
+        function getAIResponse(input) {
+            if (input.includes('hello') || input.includes('hi') || input.includes('hey')) {
+                return "Hello! 👋 I'm here to help you find the best service workers. How can I assist you today?";
+            }
+            
+            if (input.includes('service') || input.includes('what services')) {
+                return "We offer 8 services:\n🔧 Plumber\n⚡ Electrician\n🧹 House Cleaner\n🔨 Carpenter\n🎨 Painter\n🌱 Gardener\n👨‍🍳 Cook\n👶 Babysitter\n\nWhich service do you need?";
+            }
+            
+            if (input.includes('book') || input.includes('appointment')) {
+                return "Booking is easy! Just:\n1. Select a service type\n2. Browse available workers\n3. Click 'Book Now' on your preferred worker\n4. Choose date/time and confirm\n\nWould you like me to help you find a worker?";
+            }
+            
+            if (input.includes('worker') || input.includes('find')) {
+                return "I can help you find workers! Workers are displayed based on:\n• Distance from you\n• Ratings & reviews\n• Availability\n• Hourly rates\n\nSelect a service to see available workers near you!";
+            }
+            
+            if (input.includes('payment') || input.includes('cost') || input.includes('price')) {
+                return "💰 Payment Details:\n• Each worker sets their hourly rate\n• You can see the rate before booking\n• Payment is made after service completion\n• Multiple payment methods accepted\n\nRates typically range from ₹300-₹600/hour depending on the service.";
+            }
+            
+            if (input.includes('help')) {
+                return "I can help you with:\n• Finding service workers\n• Understanding how to book\n• Learning about services\n• Payment information\n• Account setup\n\nWhat would you like to know more about?";
+            }
+            
+            return "I'm here to help! You can ask me about:\n• Available services\n• How to book workers\n• Payment information\n• Worker ratings\n• Account features\n\nOr type 'tour' for a guided walkthrough!";
+        }
+
+        // Tour Functions
+        function showTourModal() {
+            currentTourStep = 0;
+            updateTourContent();
+            document.getElementById('tourModal').classList.add('active');
+        }
+
+        function updateTourContent() {
+            const step = tourSteps[currentTourStep];
+            document.getElementById('tourTitle').textContent = step.title;
+            document.getElementById('tourContent').textContent = step.content;
+            
+            const progress = document.getElementById('tourProgress');
+            progress.innerHTML = tourSteps.map((_, index) => 
+                `<div class="tour-dot ${index === currentTourStep ? 'active' : ''}"></div>`
+            ).join('');
+        }
+
+        function nextTourStep() {
+            if (currentTourStep < tourSteps.length - 1) {
+                currentTourStep++;
+                updateTourContent();
+            } else {
+                closeTourModal();
+                addBotMessage("Tour complete! 🎉 Feel free to explore or ask me anything!");
+            }
+        }
+
+        function skipTour() {
+            closeTourModal();
+            addBotMessage("No problem! I'm here if you need help. Just click the chat icon!");
+        }
+
+        function closeTourModal() {
+            document.getElementById('tourModal').classList.remove('active');
+        }
+
+        function startTour() {
+            toggleChat();
+            setTimeout(() => {
+                showTourModal();
+            }, 300);
+        }
+
+        // Booking Functions
+        function openBookingModal(workerId) {
+            selectedWorker = sampleWorkers.find(w => w.id === workerId);
+            
+            const info = document.getElementById('modalWorkerInfo');
+            info.innerHTML = `
+                <div class="worker-avatar">👤</div>
+                <div>
+                    <div style="font-weight: bold;">${selectedWorker.name}</div>
+                    <div style="font-size: 0.875rem; color: #6b7280;">
+                        ${serviceTypes.find(s => s.id === selectedWorker.service).name}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('bookingModal').classList.add('active');
+            addBotMessage(`Excellent choice! ${selectedWorker.name} has a ${selectedWorker.rating}⭐ rating. Fill in the booking details to confirm your appointment.`);
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            document.getElementById('bookingDateTime').value = '';
+            document.getElementById('bookingNotes').value = '';
+        }
+
+        async function confirmBooking() {
+            const dateTime = document.getElementById('bookingDateTime').value;
+            const notes = document.getElementById('bookingNotes').value;
+            
+            if (!dateTime) {
+                alert('Please select a date and time');
+                return;
+            }
+            
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userEmail = currentUser ? currentUser.email : 'guest';
+
+            try {
+                const response = await fetch('/api/book', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        workerId: selectedWorker.id,
+                        dateTime,
+                        notes,
+                        userEmail
+                    })
+                });
+
+                if (response.ok) {
+                    alert(`Booking confirmed with ${selectedWorker.name}! They will contact you shortly.`);
+                    closeBookingModal();
+                    addBotMessage("🎉 Booking successful! The worker will contact you shortly. Is there anything else I can help you with?");
+                } else {
+                    alert('Booking failed. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error booking:', error);
+                alert('An error occurred during booking');
+            }
+        }
+
+        // Auth Functions
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('userType');
+                checkLoginState();
+                addBotMessage('Logged out successfully!');
+            }
+        }
+
+        async function handleDeleteAccount() {
+            if (!confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                return;
+            }
+
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) return;
+
+            try {
+                const response = await fetch('/api/delete-account', {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email: currentUser.email })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.removeItem('currentUser');
+                    localStorage.removeItem('userType');
+                    checkLoginState();
+                    alert('Account deleted successfully.');
+                    addBotMessage('Account deleted. We hope to see you again!');
+                } else {
+                    alert(data.message || 'Failed to delete account.');
+                }
+            } catch (error) {
+                console.error('Error deleting account:', error);
+                alert('An error occurred while deleting the account.');
+            }
+        }
+
+
+
+        // Initialize on load
+        window.onload = init;
+
+        // Footer helpers
+        function scrollToTop(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function showAbout(){ alert('PaySewa helps you find trusted local service workers quickly and easily.'); }
+        document.addEventListener('DOMContentLoaded', () => {
+            const y = document.getElementById('footerYear');
+            if (y) y.textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
